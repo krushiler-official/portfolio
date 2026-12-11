@@ -1,80 +1,79 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import { GraduationCap, Layers, MapPin } from 'lucide-react';
 import profile from '../assets/images/profile.png';
+import Reveal from './Reveal';
+import Counter from './Counter';
+import Marquee from './Marquee';
 
-const About = () => {
-  return (
-    <section id="about" className="py-24 relative section-surface">
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-0 right-0 w-96 h-96 glow-blob glow-blob-violet opacity-20"></div>
-      </div>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl font-heading font-bold text-text-light mb-4 text-center">
-            About <span className="text-gradient">Me</span>
-          </h2>
-          <div className="divider mb-8"></div>
-        </motion.div>
+// Tweak: update `to` values to match your real stats
+const stats = [
+  { icon: <GraduationCap size={18} />, label: 'CGPA', to: 85, suffix: '/10', display: null, sub: 'Computer Engineering' },
+  { icon: <Layers size={18} />,        label: 'Projects Shipped', to: 10, suffix: '+', sub: 'Full Stack & AI' },
+  { icon: <MapPin size={18} />,        label: 'Location', to: null, suffix: '', display: 'Ahmedabad', sub: 'Gujarat, India' },
+];
 
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="relative"
-          >
-            <div className="aspect-square rounded-2xl overflow-hidden glass-glow p-3">
-              <img
-                src={profile}
-                alt="Krushil Prajapati"
-                className="w-full h-full object-cover rounded-xl"
-              />
-            </div>
-            <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-accent/20 rounded-full blur-3xl"></div>
-          </motion.div>
+const About = () => (
+  <section id="about" className="py-24 relative" style={{ background: 'var(--color-bg)' }}>
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Heading */}
+      <Reveal className="mb-14">
+        <span className="section-label mb-4 inline-flex">About</span>
+        <h2 className="text-3xl sm:text-4xl font-display font-bold tracking-tight">
+          Building products that <span className="text-gradient">matter</span>
+        </h2>
+      </Reveal>
 
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="space-y-6"
-          >
-            <h3 className="text-3xl font-bold text-text-light italic">
-              "Turning ideas into reality through code."
-            </h3>
-            <p className="text-text-dim text-lg leading-relaxed">
-              I am a passionate Computer Engineering student with a deep interest in building innovative digital solutions. My journey in tech is driven by curiosity and a commitment to excellence.
-            </p>
-            <p className="text-text-dim text-lg leading-relaxed">
-             With a strong foundation in <span className="text-primary font-bold">Full Stack Development</span>, I enjoy building modern web applications that are fast, scalable, and user-focused. I’m especially passionate about <span className="text-secondary font-bold">Frontend Development</span>, crafting clean interfaces and smooth user experiences with attention to detail, performance, and responsive design.
-            </p>
+      <div className="grid lg:grid-cols-2 gap-12 items-start">
+        {/* Photo */}
+        <Reveal delay={0.08} className="relative">
+          <div className="rounded-2xl overflow-hidden aspect-[4/5] max-w-sm" style={{ border: '1px solid var(--color-border)' }}>
+            <img src={profile} alt="Krushil Prajapati" className="w-full h-full object-cover" loading="lazy" />
+          </div>
+          {/* Floating badge */}
+          <div className="absolute -bottom-4 -right-4 sm:right-8 card px-4 py-3 flex items-center gap-2.5">
+            <span className="dot-live" />
+            <span className="text-sm font-medium" style={{ color: 'var(--color-text-2)' }}>
+              Available for opportunities
+            </span>
+          </div>
+        </Reveal>
 
-            <div className="grid grid-cols-2 gap-4 pt-4">
-              {[
-                { label: 'Name', value: 'Krushil Prajapati' },
-                { label: 'Role', value: 'Full Stack Developer' },
-                { label: 'Location', value: 'Ahmedabad, Gujarat' },
-                { label: 'Interest', value: 'Web Dev & Frontend' }
-              ].map((item) => (
-                <div key={item.label} className="card-stat">
-                  <p className="text-primary text-xs font-mono tracking-widest uppercase mb-1">{item.label}</p>
-                  <p className="text-text-light font-semibold font-heading text-sm">{item.value}</p>
+        {/* Bio + marquee + stats */}
+        <Reveal delay={0.16} className="space-y-6 pt-2">
+          <p className="text-base leading-relaxed" style={{ color: 'var(--color-text-2)' }}>
+            I'm a final-year B.Tech Computer Engineering student (graduating 2026) with a passion for
+            building fast, user-focused web products. I work across the full stack — from React frontends
+            to Node/FastAPI backends — and increasingly integrate AI to make products smarter.
+          </p>
+          <p className="text-base leading-relaxed" style={{ color: 'var(--color-text-2)' }}>
+            I'm targeting early-career and founding engineer roles at startups where I can own
+            features end-to-end and make a real impact.
+          </p>
+
+          {/* Marquee tech ticker */}
+          <div className="py-2">
+            <Marquee />
+          </div>
+
+          {/* Stats grid with animated counters */}
+          <div className="grid grid-cols-2 gap-3 pt-2">
+            {stats.map((s, i) => (
+              <Reveal key={s.label} delay={0.24 + i * 0.08} className="card p-4 flex items-start gap-3">
+                <div className="mt-0.5 shrink-0" style={{ color: 'var(--color-primary)' }}>{s.icon}</div>
+                <div>
+                  <p className="font-display font-bold text-sm" style={{ color: 'var(--color-text)' }}>
+                    {s.to !== null
+                      ? <Counter to={s.to} suffix={s.suffix} />
+                      : s.display}
+                  </p>
+                  <p className="text-xs mt-0.5" style={{ color: 'var(--color-text-3)' }}>{s.sub}</p>
                 </div>
-              ))}
-            </div>
-          </motion.div>
-        </div>
+              </Reveal>
+            ))}
+          </div>
+        </Reveal>
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default About;

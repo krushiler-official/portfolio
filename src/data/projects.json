@@ -43,5 +43,15 @@
     "github": "https://github.com/krushiler-official/POS",
     "demo": "https://pos-cafe-s.netlify.app/",
     "image": "https://www.gofrugal.com/sites/gweb/files/gofrugal/images/restaurant/qsr-macro/cofee-shop-banner.webp"
+  },
+  {
+  "id": 6,
+  "title": "RAG Document Chatbot",
+  "description": "An AI chatbot that lets you upload a PDF and ask questions about it. Uses local embeddings for semantic search and the Gemini API to generate answers grounded in your document.",
+  "tech": ["Python", "RAG", "Gemini API", "Embeddings"],
+  "github": "https://github.com/krushiler-official/RAG-chatbot",
+  "demo": "https://rag-chatbot31.streamlit.app/",
+  "image": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=800&q=80"
   }
+  
 ]

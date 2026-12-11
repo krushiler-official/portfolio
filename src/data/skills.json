@@ -70,5 +70,13 @@
       "name": "Docker",
       "level": 80
     }
+  ],
+  "ai": [
+    { "name": "OpenAI API" },
+    { "name": "LangChain" },
+    { "name": "FastAPI" },
+    { "name": "Prompt Engineering" },
+    { "name": "RAG" },
+    { "name": "LLM" }
   ]
 }
